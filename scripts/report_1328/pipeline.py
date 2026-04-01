@@ -48,7 +48,6 @@ def processar_relatorio_1328(pasta_1328: Path) -> pd.DataFrame:
             exportar_arquivo_unico(
                 df_final,
                 csv_output_dir=paths.PASTA_SAIDA_1328_CSV,
-                parquet_output_dir=paths.PASTA_SAIDA_1328_PARQUET,
                 report_name="relatorio_1328",
                 cols_data_csv=["Data", "Dt. aut", "Dt. previsao", "Dt. previsão", "Dt. atend."],
                 manual_columns=["Status"],

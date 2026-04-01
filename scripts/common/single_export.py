@@ -15,14 +15,6 @@ def _format_date_columns_br(df: pd.DataFrame, cols_data: list[str]) -> pd.DataFr
     return df_out
 
 
-def _safe_parquet_dataframe(df: pd.DataFrame) -> pd.DataFrame:
-    df_out = df.copy()
-    for col in df_out.columns:
-        if df_out[col].dtype == "object":
-            df_out[col] = df_out[col].astype(str)
-    return df_out
-
-
 def _backup_if_exists(path: Path) -> Path | None:
     if not path.exists():
         return None
@@ -139,25 +131,21 @@ def _reaplicar_colunas_manuais(
 def exportar_arquivo_unico(
     df: pd.DataFrame,
     csv_output_dir: Path,
-    parquet_output_dir: Path,
     report_name: str,
     cols_data_csv: list[str] | None = None,
     manual_columns: list[str] | None = None,
     key_columns: list[str] | None = None,
 ) -> None:
     """
-    Exporta um DataFrame consolidado (CSV e Parquet) com backup do arquivo anterior.
+    Exporta um DataFrame consolidado (CSV) com backup do arquivo anterior.
     """
     csv_output_dir.mkdir(parents=True, exist_ok=True)
-    parquet_output_dir.mkdir(parents=True, exist_ok=True)
     cols_data_csv = cols_data_csv or []
     manual_columns = manual_columns or []
 
     csv_path = csv_output_dir / f"{report_name}_geral.csv"
-    parquet_path = parquet_output_dir / f"{report_name}_geral.parquet"
 
     csv_backup_path = _backup_if_exists(csv_path)
-    _backup_if_exists(parquet_path)
 
     df_export = _reaplicar_colunas_manuais(
         df,
@@ -174,4 +162,3 @@ def exportar_arquivo_unico(
         decimal=",",
         encoding="utf-8-sig",
     )
-    _safe_parquet_dataframe(df_export).to_parquet(parquet_path, index=False)

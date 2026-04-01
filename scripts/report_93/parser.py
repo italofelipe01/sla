@@ -26,6 +26,14 @@ def normalize_text(value: object) -> str:
     return text
 
 
+def normalize_header_key(value: object) -> str:
+    text = normalize_text(value)
+    text = re.sub(r"\s*/\s*", "/", text)
+    text = re.sub(r"[^a-z0-9/ ]", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
 def parse_numero_br(value: object) -> float | None:
     if value is None:
         return None
@@ -87,7 +95,7 @@ def parse_nome_comprador(raw: object, next_cell: object) -> str:
 
     if right:
         return right
-    m = re.search(r"(?i)comprador/?respons[aá]vel\s*[:\|]?\s*(.+)$", left)
+    m = re.search(r"(?i)comprador\s*/?\s*respons[aá]vel\s*[:\|]?\s*(.+)$", left)
     if m:
         return m.group(1).strip()
     if "|" in left:
@@ -99,8 +107,9 @@ def parse_nome_comprador(raw: object, next_cell: object) -> str:
 
 def find_comprador_header_in_row(row: list[object]) -> tuple[str, int]:
     for idx, cell in enumerate(row):
-        label = normalize_text(cell)
-        if label.startswith("comprador/responsavel"):
+        label = normalize_header_key(cell)
+        label_compact = label.replace(" ", "")
+        if label_compact.startswith("comprador/responsavel") or label_compact.startswith("compradorresponsavel"):
             nome = parse_nome_comprador(cell, next_non_empty_right(row, idx))
             return nome, idx
     return "", -1
@@ -127,14 +136,15 @@ def split_comprador_responsavel(value: object) -> tuple[str, str, str]:
 def find_detail_header(row: list[object]) -> dict[str, int]:
     indexes: dict[str, int] = {}
     for idx, cell in enumerate(row):
-        label = normalize_text(cell)
-        if label == "data":
+        label = normalize_header_key(cell)
+        label_compact = label.replace(" ", "")
+        if label == "data" or label.startswith("data "):
             indexes["data"] = idx
-        elif "pedido/contrato" in label:
+        elif "pedido/contrato" in label or "pedidocontrato" in label_compact or label.startswith("pedido"):
             indexes["pedido_contrato"] = idx
         elif "fornecedor" in label:
             indexes["fornecedor"] = idx
-        elif "valor total" in label:
+        elif "valor total" in label or label_compact == "valortotal":
             indexes["valor_total"] = idx
     return indexes
 

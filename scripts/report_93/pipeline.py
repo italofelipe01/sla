@@ -10,8 +10,18 @@ from common.single_export import exportar_arquivo_unico
 from report_93.parser import extrair_dataframe_detalhado
 
 
+def _is_template_file(path: Path) -> bool:
+    nome = path.name.lower()
+    if nome.startswith("~$"):
+        return True
+    if "template" in nome or "modelo" in nome:
+        return True
+    return nome == "relatorio._93.xlsx"
+
+
 def listar_arquivos(pasta_93: Path) -> list[Path]:
-    return sorted(pasta_93.glob("*.xlsx"))
+    arquivos = sorted(pasta_93.glob("*.xlsx"))
+    return [arq for arq in arquivos if not _is_template_file(arq)]
 
 
 def processar_relatorio_93(pasta_93: Path) -> pd.DataFrame:
@@ -49,7 +59,6 @@ def processar_relatorio_93(pasta_93: Path) -> pd.DataFrame:
             exportar_arquivo_unico(
                 df_final,
                 csv_output_dir=paths.PASTA_SAIDA_93_CSV,
-                parquet_output_dir=paths.PASTA_SAIDA_93_PARQUET,
                 report_name="relatorio_93",
                 cols_data_csv=["data"],
             )

@@ -17,15 +17,13 @@ projeto_sla/
   output/
     1328/
       csv/
-      parquet/
     93/
       csv/
-      parquet/
   scripts/
     main.py                       # Orquestrador dos dois fluxos
     paths.py                      # Caminhos e criacao das pastas
     common/
-      single_export.py            # Exportacao consolidada (arquivo unico + backup)
+      single_export.py            # Exportacao consolidada (arquivo unico + backup em CSV)
     report_1328/
       transform.py                # Limpeza e padronizacao 1328
       pipeline.py                 # Leitura + deduplicacao 1328
@@ -60,17 +58,13 @@ python scripts/main.py
 
 - Relatorio 1328:
   - `output/1328/csv/relatorio_1328_geral.csv`
-  - `output/1328/parquet/relatorio_1328_geral.parquet`
   - Backups (quando ja existir arquivo anterior):
   - `output/1328/csv/relatorio_1328_geral_backup.csv`
-  - `output/1328/parquet/relatorio_1328_geral_backup.parquet`
   - A coluna manual `Status` e reaplicada a partir do backup do CSV anterior.
 - Relatorio 93:
   - `output/93/csv/relatorio_93_geral.csv`
-  - `output/93/parquet/relatorio_93_geral.parquet`
   - Backups (quando ja existir arquivo anterior):
   - `output/93/csv/relatorio_93_geral_backup.csv`
-  - `output/93/parquet/relatorio_93_geral_backup.parquet`
 
 ## Observacoes
 
