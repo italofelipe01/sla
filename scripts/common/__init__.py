@@ -1,0 +1,1 @@
+# Pacote utilitario compartilhado.

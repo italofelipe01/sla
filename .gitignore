@@ -1,0 +1,24 @@
+# Ignorar dados e saídas geradas pelo pipeline
+input/
+output/
+output_relatorio_sienge/
+
+# Arquivos de dados gerados
+*.csv
+*.parquet
+*.xlsx
+*.xls
+
+# Cache/compilados Python
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Ambientes virtuais
+.venv/
+venv/
+ENV/
+
+# Arquivos temporários do sistema
+.DS_Store
+Thumbs.db
